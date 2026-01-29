@@ -1,0 +1,21 @@
+Book;12.99;0
+Calculator;15.99;0
+Dictionary;25.50;15
+Eraser;0.30;180
+Folder;2.15;60
+Headphones;35.00;20
+Highlighter;1.80;75
+Keyboard;45.00;15
+Laptop;899.99;5
+Monitor;249.99;7
+Mouse;19.99;22
+Notebook;4.50;25
+Paper Clips;2.00;34
+Pen;0.75;150
+Pencil;0.50;200
+Ruler;1.20;45
+Stapler;8.50;18
+test;4.25;3
+Textbook;45.00;8
+USB Drive;12.50;41
+Webcam;49.99;10

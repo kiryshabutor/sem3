@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<indexing>
+ <object alt="" name="Изображение1" object_type="graphic"/>
+ <object alt="" name="Изображение2" object_type="graphic"/>
+ <object alt="" name="Изображение3" object_type="graphic"/>
+ <object alt="" name="Изображение4" object_type="graphic"/>
+ <object alt="" name="Изображение5" object_type="graphic"/>
+ <paragraph index="33" node_type="writer">Министерство образования Республики Беларусь</paragraph>
+ <paragraph index="34" node_type="writer">Учреждение образования</paragraph>
+ <paragraph index="35" node_type="writer">«БЕЛОРУССКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ ИНФОРМАТИКИ И РАДИОЭЛЕКТРОНИКИ»</paragraph>
+ <paragraph index="37" node_type="writer">Кафедра электронных вычислительных машин</paragraph>
+ <paragraph index="48" node_type="writer">ОТЧЕТ</paragraph>
+ <paragraph index="49" node_type="writer">О ЛАБОРАТОРНОЙ РАБОТЕ № 8</paragraph>
+ <paragraph index="50" node_type="writer">Классы контейнеры-итераторы. </paragraph>
+ <paragraph index="51" node_type="writer">STL-контейнеры</paragraph>
+ <paragraph index="53" node_type="writer">по дисциплине «Программирование на языках высокого уровня»</paragraph>
+ <paragraph index="63" node_type="writer">Выполнил ст. гр. 450503						К.П. Бутор</paragraph>
+ <paragraph index="65" node_type="writer">Проверил асс. каф. ЭВМ						И.Г. Скиба</paragraph>
+ <paragraph index="75" node_type="writer">Минск 2025</paragraph>
+ <paragraph index="76" node_type="writer">1 ПОСТАНОВКА ЗАДАЧИ</paragraph>
+ <paragraph index="78" node_type="writer">Реализовать классы контейнера и итератора для работы с двухсвязным списком. Реализовать класс алгоритма, в котором определить методы  поиска и сортировки списка. Выполнить программу.</paragraph>
+ <paragraph index="80" node_type="writer">2 ДИАГРАММА КЛАССОВ</paragraph>
+ <paragraph index="83" node_type="writer">3 ЛИСТИНГ КОДА</paragraph>
+ <paragraph index="85" node_type="writer">	Файл main.cpp</paragraph>
+ <paragraph index="87" node_type="writer">#include &quot;includes/app.h&quot;</paragraph>
+ <paragraph index="89" node_type="writer">int main() {</paragraph>
+ <paragraph index="90" node_type="writer">    std::cout &lt;&lt; &quot;Choose list type:\n&quot;</paragraph>
+ <paragraph index="91" node_type="writer">              &lt;&lt; &quot;1 - int\n&quot;</paragraph>
+ <paragraph index="92" node_type="writer">              &lt;&lt; &quot;2 - double\n&quot;</paragraph>
+ <paragraph index="93" node_type="writer">              &lt;&lt; &quot;3 - char\n&quot;;</paragraph>
+ <paragraph index="95" node_type="writer">    switch (safeInputInt(&quot;Enter type: &quot;)) {</paragraph>
+ <paragraph index="96" node_type="writer">        case 1: {</paragraph>
+ <paragraph index="97" node_type="writer">            App&lt;int&gt; app;</paragraph>
+ <paragraph index="98" node_type="writer">            app.run();</paragraph>
+ <paragraph index="99" node_type="writer">            break;</paragraph>
+ <paragraph index="100" node_type="writer">        }</paragraph>
+ <paragraph index="101" node_type="writer">        case 2: {</paragraph>
+ <paragraph index="102" node_type="writer">            App&lt;double&gt; app;</paragraph>
+ <paragraph index="103" node_type="writer">            app.run();</paragraph>
+ <paragraph index="104" node_type="writer">            break;</paragraph>
+ <paragraph index="105" node_type="writer">        }</paragraph>
+ <paragraph index="106" node_type="writer">        case 3: {</paragraph>
+ <paragraph index="107" node_type="writer">            App&lt;char&gt; app;</paragraph>
+ <paragraph index="108" node_type="writer">            app.run();</paragraph>
+ <paragraph index="109" node_type="writer">            break;</paragraph>
+ <paragraph index="110" node_type="writer">        }</paragraph>
+ <paragraph index="111" node_type="writer">        default:</paragraph>
+ <paragraph index="112" node_type="writer">            std::cout &lt;&lt; &quot;Invalid type selected.\n&quot;;</paragraph>
+ <paragraph index="113" node_type="writer">    }</paragraph>
+ <paragraph index="115" node_type="writer">    return 0;</paragraph>
+ <paragraph index="116" node_type="writer">}</paragraph>
+ <paragraph index="118" node_type="writer">	Файл app.h</paragraph>
+ <paragraph index="120" node_type="writer">#pragma once</paragraph>
+ <paragraph index="122" node_type="writer">#include &quot;doubly_linked_list.h&quot;</paragraph>
+ <paragraph index="123" node_type="writer">#include &quot;list_algorithm.h&quot;</paragraph>
+ <paragraph index="124" node_type="writer">#include &quot;input_utils.h&quot;</paragraph>
+ <paragraph index="125" node_type="writer">#include &lt;iostream&gt;</paragraph>
+ <paragraph index="126" node_type="writer">#include &lt;type_traits&gt;</paragraph>
+ <paragraph index="127" node_type="writer">#include &lt;string&gt;</paragraph>
+ <paragraph index="129" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="130" node_type="writer">class App {</paragraph>
+ <paragraph index="131" node_type="writer">    DoublyLinkedList&lt;T&gt; list_;</paragraph>
+ <paragraph index="132" node_type="writer">    ListAlgorithm&lt;T&gt; algorithm_;</paragraph>
+ <paragraph index="134" node_type="writer">    void createList();</paragraph>
+ <paragraph index="135" node_type="writer">    void addListElement();</paragraph>
+ <paragraph index="136" node_type="writer">    void removeListElement();</paragraph>
+ <paragraph index="137" node_type="writer">    void showList();</paragraph>
+ <paragraph index="138" node_type="writer">    void sortList();</paragraph>
+ <paragraph index="139" node_type="writer">    void searchListElement();</paragraph>
+ <paragraph index="140" node_type="writer">    void clearList();</paragraph>
+ <paragraph index="142" node_type="writer">public:</paragraph>
+ <paragraph index="143" node_type="writer">    App();</paragraph>
+ <paragraph index="144" node_type="writer">    void run();</paragraph>
+ <paragraph index="145" node_type="writer">};</paragraph>
+ <paragraph index="147" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="148" node_type="writer">App&lt;T&gt;::App() {</paragraph>
+ <paragraph index="149" node_type="writer">    std::cout &lt;&lt; &quot;\nYou successfully chose a type of list!\n&quot;;</paragraph>
+ <paragraph index="150" node_type="writer">}</paragraph>
+ <paragraph index="152" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="153" node_type="writer">void App&lt;T&gt;::createList() {</paragraph>
+ <paragraph index="154" node_type="writer">    if (!list_.empty()) {</paragraph>
+ <paragraph index="155" node_type="writer">        std::cout &lt;&lt; &quot;\nError: list already exists!\n&quot;;</paragraph>
+ <paragraph index="156" node_type="writer">        return;</paragraph>
+ <paragraph index="157" node_type="writer">    }</paragraph>
+ <paragraph index="159" node_type="writer">    int size = safeInputInt(&quot;Enter initial size of list: &quot;);</paragraph>
+ <paragraph index="160" node_type="writer">    for (int i = 0; i &lt; size; ++i) {</paragraph>
+ <paragraph index="161" node_type="writer">        std::cout &lt;&lt; &quot;Enter element &quot; &lt;&lt; i + 1 &lt;&lt; &quot;: &quot;;</paragraph>
+ <paragraph index="162" node_type="writer">        if constexpr (std::is_same_v&lt;T, int&gt;) {</paragraph>
+ <paragraph index="163" node_type="writer">            list_.pushBack(safeInputInt(&quot;&quot;));</paragraph>
+ <paragraph index="164" node_type="writer">        } else if constexpr (std::is_same_v&lt;T, double&gt;) {</paragraph>
+ <paragraph index="165" node_type="writer">            list_.pushBack(safeInputDouble(&quot;&quot;));</paragraph>
+ <paragraph index="166" node_type="writer">        } else if constexpr (std::is_same_v&lt;T, char&gt;) {</paragraph>
+ <paragraph index="167" node_type="writer">            list_.pushBack(safeInputChar(&quot;&quot;));</paragraph>
+ <paragraph index="168" node_type="writer">        }</paragraph>
+ <paragraph index="169" node_type="writer">    }</paragraph>
+ <paragraph index="171" node_type="writer">    std::cout &lt;&lt; &quot;List created successfully!\n&quot;;</paragraph>
+ <paragraph index="172" node_type="writer">}</paragraph>
+ <paragraph index="174" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="175" node_type="writer">void App&lt;T&gt;::addListElement() {</paragraph>
+ <paragraph index="176" node_type="writer">    std::cout &lt;&lt; &quot;\nEnter value to add: &quot;;</paragraph>
+ <paragraph index="177" node_type="writer">    T value;</paragraph>
+ <paragraph index="179" node_type="writer">    if constexpr (std::is_same_v&lt;T, int&gt;)</paragraph>
+ <paragraph index="180" node_type="writer">        value = safeInputInt(&quot;&quot;);</paragraph>
+ <paragraph index="181" node_type="writer">    else if constexpr (std::is_same_v&lt;T, double&gt;)</paragraph>
+ <paragraph index="182" node_type="writer">        value = safeInputDouble(&quot;&quot;);</paragraph>
+ <paragraph index="183" node_type="writer">    else if constexpr (std::is_same_v&lt;T, char&gt;)</paragraph>
+ <paragraph index="184" node_type="writer">        value = safeInputChar(&quot;&quot;);</paragraph>
+ <paragraph index="186" node_type="writer">    std::cout &lt;&lt; &quot;1 - Add to front\n2 - Add to back\n&quot;;</paragraph>
+ <paragraph index="187" node_type="writer">    int choice = safeInputInt(&quot;Enter option: &quot;);</paragraph>
+ <paragraph index="189" node_type="writer">    if (choice == 1) {</paragraph>
+ <paragraph index="190" node_type="writer">        list_.pushFront(value);</paragraph>
+ <paragraph index="191" node_type="writer">        std::cout &lt;&lt; &quot;Element added to front.\n&quot;;</paragraph>
+ <paragraph index="192" node_type="writer">    } else if (choice == 2) {</paragraph>
+ <paragraph index="193" node_type="writer">        list_.pushBack(value);</paragraph>
+ <paragraph index="194" node_type="writer">        std::cout &lt;&lt; &quot;Element added to back.\n&quot;;</paragraph>
+ <paragraph index="195" node_type="writer">    } else {</paragraph>
+ <paragraph index="196" node_type="writer">        std::cout &lt;&lt; &quot;Invalid choice.\n&quot;;</paragraph>
+ <paragraph index="197" node_type="writer">    }</paragraph>
+ <paragraph index="198" node_type="writer">}</paragraph>
+ <paragraph index="200" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="201" node_type="writer">void App&lt;T&gt;::removeListElement() {</paragraph>
+ <paragraph index="202" node_type="writer">    if (list_.empty()) {</paragraph>
+ <paragraph index="203" node_type="writer">        std::cout &lt;&lt; &quot;List is empty.\n&quot;;</paragraph>
+ <paragraph index="204" node_type="writer">        return;</paragraph>
+ <paragraph index="205" node_type="writer">    }</paragraph>
+ <paragraph index="207" node_type="writer">    std::cout &lt;&lt; &quot;1 - Remove front\n2 - Remove back\n&quot;;</paragraph>
+ <paragraph index="208" node_type="writer">    int choice = safeInputInt(&quot;Enter option: &quot;);</paragraph>
+ <paragraph index="210" node_type="writer">    if (choice == 1) {</paragraph>
+ <paragraph index="211" node_type="writer">        list_.popFront();</paragraph>
+ <paragraph index="212" node_type="writer">        std::cout &lt;&lt; &quot;Front element removed.\n&quot;;</paragraph>
+ <paragraph index="213" node_type="writer">    } else if (choice == 2) {</paragraph>
+ <paragraph index="214" node_type="writer">        list_.popBack();</paragraph>
+ <paragraph index="215" node_type="writer">        std::cout &lt;&lt; &quot;Back element removed.\n&quot;;</paragraph>
+ <paragraph index="216" node_type="writer">    } else {</paragraph>
+ <paragraph index="217" node_type="writer">        std::cout &lt;&lt; &quot;Invalid choice.\n&quot;;</paragraph>
+ <paragraph index="218" node_type="writer">    }</paragraph>
+ <paragraph index="219" node_type="writer">}</paragraph>
+ <paragraph index="221" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="222" node_type="writer">void App&lt;T&gt;::showList() {</paragraph>
+ <paragraph index="223" node_type="writer">    if (list_.empty()) {</paragraph>
+ <paragraph index="224" node_type="writer">        std::cout &lt;&lt; &quot;List is empty.\n&quot;;</paragraph>
+ <paragraph index="225" node_type="writer">        return;</paragraph>
+ <paragraph index="226" node_type="writer">    }</paragraph>
+ <paragraph index="228" node_type="writer">    std::cout &lt;&lt; &quot;\nList elements: &quot;;</paragraph>
+ <paragraph index="229" node_type="writer">    for (auto it = list_.begin(); it != list_.end(); ++it) {</paragraph>
+ <paragraph index="230" node_type="writer">        std::cout &lt;&lt; *it;</paragraph>
+ <paragraph index="231" node_type="writer">        auto next = it;</paragraph>
+ <paragraph index="232" node_type="writer">        ++next;</paragraph>
+ <paragraph index="233" node_type="writer">        if (next != list_.end())</paragraph>
+ <paragraph index="234" node_type="writer">            std::cout &lt;&lt; &quot; &lt;-&gt; &quot;;</paragraph>
+ <paragraph index="235" node_type="writer">    }</paragraph>
+ <paragraph index="236" node_type="writer">    std::cout &lt;&lt; &quot;\n&quot;;</paragraph>
+ <paragraph index="237" node_type="writer">}</paragraph>
+ <paragraph index="239" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="240" node_type="writer">void App&lt;T&gt;::sortList() {</paragraph>
+ <paragraph index="241" node_type="writer">    if (list_.empty()) {</paragraph>
+ <paragraph index="242" node_type="writer">        std::cout &lt;&lt; &quot;List is empty.\n&quot;;</paragraph>
+ <paragraph index="243" node_type="writer">        return;</paragraph>
+ <paragraph index="244" node_type="writer">    }</paragraph>
+ <paragraph index="246" node_type="writer">    algorithm_.sort(list_);</paragraph>
+ <paragraph index="247" node_type="writer">    std::cout &lt;&lt; &quot;List sorted successfully.\n&quot;;</paragraph>
+ <paragraph index="248" node_type="writer">}</paragraph>
+ <paragraph index="250" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="251" node_type="writer">void App&lt;T&gt;::searchListElement() {</paragraph>
+ <paragraph index="252" node_type="writer">    if (list_.empty()) {</paragraph>
+ <paragraph index="253" node_type="writer">        std::cout &lt;&lt; &quot;List is empty.\n&quot;;</paragraph>
+ <paragraph index="254" node_type="writer">        return;</paragraph>
+ <paragraph index="255" node_type="writer">    }</paragraph>
+ <paragraph index="257" node_type="writer">    std::cout &lt;&lt; &quot;Enter value to search: &quot;;</paragraph>
+ <paragraph index="258" node_type="writer">    T value;</paragraph>
+ <paragraph index="259" node_type="writer">    if constexpr (std::is_same_v&lt;T, int&gt;)</paragraph>
+ <paragraph index="260" node_type="writer">        value = safeInputInt(&quot;&quot;);</paragraph>
+ <paragraph index="261" node_type="writer">    else if constexpr (std::is_same_v&lt;T, double&gt;)</paragraph>
+ <paragraph index="262" node_type="writer">        value = safeInputDouble(&quot;&quot;);</paragraph>
+ <paragraph index="263" node_type="writer">    else if constexpr (std::is_same_v&lt;T, char&gt;)</paragraph>
+ <paragraph index="264" node_type="writer">        value = safeInputChar(&quot;&quot;);</paragraph>
+ <paragraph index="266" node_type="writer">    if (algorithm_.find(list_, value))</paragraph>
+ <paragraph index="267" node_type="writer">        std::cout &lt;&lt; &quot;Element found.\n&quot;;</paragraph>
+ <paragraph index="268" node_type="writer">    else</paragraph>
+ <paragraph index="269" node_type="writer">        std::cout &lt;&lt; &quot;Element not found.\n&quot;;</paragraph>
+ <paragraph index="270" node_type="writer">}</paragraph>
+ <paragraph index="272" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="273" node_type="writer">void App&lt;T&gt;::clearList() {</paragraph>
+ <paragraph index="274" node_type="writer">    if (list_.empty()) {</paragraph>
+ <paragraph index="275" node_type="writer">        std::cout &lt;&lt; &quot;List is already empty.\n&quot;;</paragraph>
+ <paragraph index="276" node_type="writer">        return;</paragraph>
+ <paragraph index="277" node_type="writer">    }</paragraph>
+ <paragraph index="279" node_type="writer">    list_.clear();</paragraph>
+ <paragraph index="280" node_type="writer">    std::cout &lt;&lt; &quot;List cleared successfully.\n&quot;;</paragraph>
+ <paragraph index="281" node_type="writer">}</paragraph>
+ <paragraph index="283" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="284" node_type="writer">void App&lt;T&gt;::run() {</paragraph>
+ <paragraph index="285" node_type="writer">    std::string typeName;</paragraph>
+ <paragraph index="287" node_type="writer">    if constexpr (std::is_same_v&lt;T, int&gt;)</paragraph>
+ <paragraph index="288" node_type="writer">        typeName = &quot;int&quot;;</paragraph>
+ <paragraph index="289" node_type="writer">    else if constexpr (std::is_same_v&lt;T, double&gt;)</paragraph>
+ <paragraph index="290" node_type="writer">        typeName = &quot;double&quot;;</paragraph>
+ <paragraph index="291" node_type="writer">    else if constexpr (std::is_same_v&lt;T, char&gt;)</paragraph>
+ <paragraph index="292" node_type="writer">        typeName = &quot;char&quot;;</paragraph>
+ <paragraph index="293" node_type="writer">    else</paragraph>
+ <paragraph index="294" node_type="writer">        typeName = &quot;unknown&quot;;</paragraph>
+ <paragraph index="296" node_type="writer">    bool running = true;</paragraph>
+ <paragraph index="297" node_type="writer">    while (running) {</paragraph>
+ <paragraph index="298" node_type="writer">        std::cout &lt;&lt; &quot;\n=== MENU (&quot; &lt;&lt; typeName &lt;&lt; &quot; list) ===\n&quot;</paragraph>
+ <paragraph index="299" node_type="writer">                  &lt;&lt; &quot;1 - Create list\n&quot;</paragraph>
+ <paragraph index="300" node_type="writer">                  &lt;&lt; &quot;2 - Add element\n&quot;</paragraph>
+ <paragraph index="301" node_type="writer">                  &lt;&lt; &quot;3 - Remove element\n&quot;</paragraph>
+ <paragraph index="302" node_type="writer">                  &lt;&lt; &quot;4 - Show list\n&quot;</paragraph>
+ <paragraph index="303" node_type="writer">                  &lt;&lt; &quot;5 - Sort list\n&quot;</paragraph>
+ <paragraph index="304" node_type="writer">                  &lt;&lt; &quot;6 - Search element\n&quot;</paragraph>
+ <paragraph index="305" node_type="writer">                  &lt;&lt; &quot;7 - Clear list\n&quot;</paragraph>
+ <paragraph index="306" node_type="writer">                  &lt;&lt; &quot;8 - Exit\n&quot;;</paragraph>
+ <paragraph index="308" node_type="writer">        int option = safeInputInt(&quot;Enter menu option: &quot;);</paragraph>
+ <paragraph index="309" node_type="writer">        switch (option) {</paragraph>
+ <paragraph index="310" node_type="writer">            case 1: createList(); break;</paragraph>
+ <paragraph index="311" node_type="writer">            case 2: addListElement(); break;</paragraph>
+ <paragraph index="312" node_type="writer">            case 3: removeListElement(); break;</paragraph>
+ <paragraph index="313" node_type="writer">            case 4: showList(); break;</paragraph>
+ <paragraph index="314" node_type="writer">            case 5: sortList(); break;</paragraph>
+ <paragraph index="315" node_type="writer">            case 6: searchListElement(); break;</paragraph>
+ <paragraph index="316" node_type="writer">            case 7: clearList(); break;</paragraph>
+ <paragraph index="317" node_type="writer">            case 8:</paragraph>
+ <paragraph index="318" node_type="writer">                std::cout &lt;&lt; &quot;Exiting program.\n&quot;;</paragraph>
+ <paragraph index="319" node_type="writer">                running = false;</paragraph>
+ <paragraph index="320" node_type="writer">                break;</paragraph>
+ <paragraph index="321" node_type="writer">            default:</paragraph>
+ <paragraph index="322" node_type="writer">                std::cout &lt;&lt; &quot;Invalid option.\n&quot;;</paragraph>
+ <paragraph index="323" node_type="writer">        }</paragraph>
+ <paragraph index="324" node_type="writer">    }</paragraph>
+ <paragraph index="325" node_type="writer">}</paragraph>
+ <paragraph index="328" node_type="writer">	Файл doubly_linked_list.cpp</paragraph>
+ <paragraph index="330" node_type="writer">#pragma once</paragraph>
+ <paragraph index="331" node_type="writer">#include &lt;cstddef&gt;</paragraph>
+ <paragraph index="332" node_type="writer">#include &lt;iterator&gt;</paragraph>
+ <paragraph index="334" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="335" node_type="writer">class DoublyLinkedList {</paragraph>
+ <paragraph index="336" node_type="writer">    struct Node {</paragraph>
+ <paragraph index="337" node_type="writer">        T data{};</paragraph>
+ <paragraph index="338" node_type="writer">        Node* prev = nullptr;</paragraph>
+ <paragraph index="339" node_type="writer">        Node* next = nullptr;</paragraph>
+ <paragraph index="341" node_type="writer">        explicit Node(const T&amp; value) : data(value) {}</paragraph>
+ <paragraph index="342" node_type="writer">    };</paragraph>
+ <paragraph index="344" node_type="writer">    Node* head = nullptr;</paragraph>
+ <paragraph index="345" node_type="writer">    Node* tail = nullptr;</paragraph>
+ <paragraph index="346" node_type="writer">    size_t size_ = 0;</paragraph>
+ <paragraph index="348" node_type="writer">public:</paragraph>
+ <paragraph index="349" node_type="writer">    DoublyLinkedList() = default;</paragraph>
+ <paragraph index="350" node_type="writer">    DoublyLinkedList(const DoublyLinkedList&amp; other);</paragraph>
+ <paragraph index="351" node_type="writer">    DoublyLinkedList(DoublyLinkedList&amp;&amp; other) noexcept;</paragraph>
+ <paragraph index="352" node_type="writer">    ~DoublyLinkedList();</paragraph>
+ <paragraph index="354" node_type="writer">    DoublyLinkedList&amp; operator=(const DoublyLinkedList&amp; other);</paragraph>
+ <paragraph index="355" node_type="writer">    DoublyLinkedList&amp; operator=(DoublyLinkedList&amp;&amp; other) noexcept;</paragraph>
+ <paragraph index="357" node_type="writer">    class Iterator {</paragraph>
+ <paragraph index="358" node_type="writer">        Node* current = nullptr;</paragraph>
+ <paragraph index="360" node_type="writer">    public:</paragraph>
+ <paragraph index="361" node_type="writer">        using iterator_category = std::bidirectional_iterator_tag;</paragraph>
+ <paragraph index="362" node_type="writer">        using value_type = T;</paragraph>
+ <paragraph index="363" node_type="writer">        using difference_type = std::ptrdiff_t;</paragraph>
+ <paragraph index="364" node_type="writer">        using pointer = T*;</paragraph>
+ <paragraph index="365" node_type="writer">        using reference = T&amp;;</paragraph>
+ <paragraph index="367" node_type="writer">        Iterator() = default;</paragraph>
+ <paragraph index="368" node_type="writer">        explicit Iterator(Node* ptr) : current(ptr) {}</paragraph>
+ <paragraph index="370" node_type="writer">        reference operator*() const { return current-&gt;data; }</paragraph>
+ <paragraph index="372" node_type="writer">        Iterator&amp; operator++() {</paragraph>
+ <paragraph index="373" node_type="writer">            if (current) current = current-&gt;next;</paragraph>
+ <paragraph index="374" node_type="writer">            return *this;</paragraph>
+ <paragraph index="375" node_type="writer">        }</paragraph>
+ <paragraph index="377" node_type="writer">        Iterator operator++(int) {</paragraph>
+ <paragraph index="378" node_type="writer">            Iterator temp = *this;</paragraph>
+ <paragraph index="379" node_type="writer">            ++(*this);</paragraph>
+ <paragraph index="380" node_type="writer">            return temp;</paragraph>
+ <paragraph index="381" node_type="writer">        }</paragraph>
+ <paragraph index="383" node_type="writer">        Iterator&amp; operator--() {</paragraph>
+ <paragraph index="384" node_type="writer">            if (current) current = current-&gt;prev;</paragraph>
+ <paragraph index="385" node_type="writer">            return *this;</paragraph>
+ <paragraph index="386" node_type="writer">        }</paragraph>
+ <paragraph index="388" node_type="writer">        Iterator operator--(int) {</paragraph>
+ <paragraph index="389" node_type="writer">            Iterator temp = *this;</paragraph>
+ <paragraph index="390" node_type="writer">            --(*this);</paragraph>
+ <paragraph index="391" node_type="writer">            return temp;</paragraph>
+ <paragraph index="392" node_type="writer">        }</paragraph>
+ <paragraph index="394" node_type="writer">        bool operator==(const Iterator&amp; other) const = default;</paragraph>
+ <paragraph index="396" node_type="writer">        friend class DoublyLinkedList;</paragraph>
+ <paragraph index="397" node_type="writer">    };</paragraph>
+ <paragraph index="399" node_type="writer">    Iterator begin() const { return Iterator(head); }</paragraph>
+ <paragraph index="400" node_type="writer">    Iterator end() const { return Iterator(nullptr); }</paragraph>
+ <paragraph index="402" node_type="writer">    void pushBack(const T&amp; value);</paragraph>
+ <paragraph index="403" node_type="writer">    void pushFront(const T&amp; value);</paragraph>
+ <paragraph index="404" node_type="writer">    void popBack();</paragraph>
+ <paragraph index="405" node_type="writer">    void popFront();</paragraph>
+ <paragraph index="406" node_type="writer">    void clear();</paragraph>
+ <paragraph index="408" node_type="writer">    bool empty() const noexcept { return size_ == 0; }</paragraph>
+ <paragraph index="409" node_type="writer">    size_t size() const noexcept { return size_; }</paragraph>
+ <paragraph index="410" node_type="writer">};</paragraph>
+ <paragraph index="412" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="413" node_type="writer">DoublyLinkedList&lt;T&gt;::~DoublyLinkedList() {</paragraph>
+ <paragraph index="414" node_type="writer">    clear();</paragraph>
+ <paragraph index="415" node_type="writer">}</paragraph>
+ <paragraph index="417" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="418" node_type="writer">DoublyLinkedList&lt;T&gt;::DoublyLinkedList(const DoublyLinkedList&amp; other) {</paragraph>
+ <paragraph index="419" node_type="writer">    for (auto curr = other.head; curr != nullptr; curr = curr-&gt;next)</paragraph>
+ <paragraph index="420" node_type="writer">        pushBack(curr-&gt;data);</paragraph>
+ <paragraph index="421" node_type="writer">}</paragraph>
+ <paragraph index="423" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="424" node_type="writer">DoublyLinkedList&lt;T&gt;::DoublyLinkedList(DoublyLinkedList&amp;&amp; other) noexcept</paragraph>
+ <paragraph index="425" node_type="writer">    : head(other.head), tail(other.tail), size_(other.size_) {</paragraph>
+ <paragraph index="426" node_type="writer">    other.head = other.tail = nullptr;</paragraph>
+ <paragraph index="427" node_type="writer">    other.size_ = 0;</paragraph>
+ <paragraph index="428" node_type="writer">}</paragraph>
+ <paragraph index="430" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="431" node_type="writer">DoublyLinkedList&lt;T&gt;&amp; DoublyLinkedList&lt;T&gt;::operator=(const DoublyLinkedList&amp; other) {</paragraph>
+ <paragraph index="432" node_type="writer">    if (this == &amp;other)</paragraph>
+ <paragraph index="433" node_type="writer">        return *this;</paragraph>
+ <paragraph index="435" node_type="writer">    clear();</paragraph>
+ <paragraph index="436" node_type="writer">    for (auto curr = other.head; curr != nullptr; curr = curr-&gt;next)</paragraph>
+ <paragraph index="437" node_type="writer">        pushBack(curr-&gt;data);</paragraph>
+ <paragraph index="438" node_type="writer">    return *this;</paragraph>
+ <paragraph index="439" node_type="writer">}</paragraph>
+ <paragraph index="441" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="442" node_type="writer">DoublyLinkedList&lt;T&gt;&amp; DoublyLinkedList&lt;T&gt;::operator=(DoublyLinkedList&amp;&amp; other) noexcept {</paragraph>
+ <paragraph index="443" node_type="writer">    if (this == &amp;other)</paragraph>
+ <paragraph index="444" node_type="writer">        return *this;</paragraph>
+ <paragraph index="446" node_type="writer">    clear();</paragraph>
+ <paragraph index="447" node_type="writer">    head = other.head;</paragraph>
+ <paragraph index="448" node_type="writer">    tail = other.tail;</paragraph>
+ <paragraph index="449" node_type="writer">    size_ = other.size_;</paragraph>
+ <paragraph index="451" node_type="writer">    other.head = other.tail = nullptr;</paragraph>
+ <paragraph index="452" node_type="writer">    other.size_ = 0;</paragraph>
+ <paragraph index="453" node_type="writer">    return *this;</paragraph>
+ <paragraph index="454" node_type="writer">}</paragraph>
+ <paragraph index="456" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="457" node_type="writer">void DoublyLinkedList&lt;T&gt;::pushBack(const T&amp; value) {</paragraph>
+ <paragraph index="458" node_type="writer">    auto newNode = new Node(value);</paragraph>
+ <paragraph index="459" node_type="writer">    if (!tail) {</paragraph>
+ <paragraph index="460" node_type="writer">        head = tail = newNode;</paragraph>
+ <paragraph index="461" node_type="writer">    } else {</paragraph>
+ <paragraph index="462" node_type="writer">        tail-&gt;next = newNode;</paragraph>
+ <paragraph index="463" node_type="writer">        newNode-&gt;prev = tail;</paragraph>
+ <paragraph index="464" node_type="writer">        tail = newNode;</paragraph>
+ <paragraph index="465" node_type="writer">    }</paragraph>
+ <paragraph index="466" node_type="writer">    ++size_;</paragraph>
+ <paragraph index="467" node_type="writer">}</paragraph>
+ <paragraph index="469" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="470" node_type="writer">void DoublyLinkedList&lt;T&gt;::pushFront(const T&amp; value) {</paragraph>
+ <paragraph index="471" node_type="writer">    auto newNode = new Node(value);</paragraph>
+ <paragraph index="472" node_type="writer">    if (!head) {</paragraph>
+ <paragraph index="473" node_type="writer">        head = tail = newNode;</paragraph>
+ <paragraph index="474" node_type="writer">    } else {</paragraph>
+ <paragraph index="475" node_type="writer">        newNode-&gt;next = head;</paragraph>
+ <paragraph index="476" node_type="writer">        head-&gt;prev = newNode;</paragraph>
+ <paragraph index="477" node_type="writer">        head = newNode;</paragraph>
+ <paragraph index="478" node_type="writer">    }</paragraph>
+ <paragraph index="479" node_type="writer">    ++size_;</paragraph>
+ <paragraph index="480" node_type="writer">}</paragraph>
+ <paragraph index="482" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="483" node_type="writer">void DoublyLinkedList&lt;T&gt;::popBack() {</paragraph>
+ <paragraph index="484" node_type="writer">    if (!tail)</paragraph>
+ <paragraph index="485" node_type="writer">        return;</paragraph>
+ <paragraph index="487" node_type="writer">    auto tmp = tail;</paragraph>
+ <paragraph index="488" node_type="writer">    tail = tail-&gt;prev;</paragraph>
+ <paragraph index="489" node_type="writer">    if (tail)</paragraph>
+ <paragraph index="490" node_type="writer">        tail-&gt;next = nullptr;</paragraph>
+ <paragraph index="491" node_type="writer">    else</paragraph>
+ <paragraph index="492" node_type="writer">        head = nullptr;</paragraph>
+ <paragraph index="494" node_type="writer">    delete tmp;</paragraph>
+ <paragraph index="495" node_type="writer">    --size_;</paragraph>
+ <paragraph index="496" node_type="writer">}</paragraph>
+ <paragraph index="498" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="499" node_type="writer">void DoublyLinkedList&lt;T&gt;::popFront() {</paragraph>
+ <paragraph index="500" node_type="writer">    if (!head)</paragraph>
+ <paragraph index="501" node_type="writer">        return;</paragraph>
+ <paragraph index="503" node_type="writer">    auto tmp = head;</paragraph>
+ <paragraph index="504" node_type="writer">    head = head-&gt;next;</paragraph>
+ <paragraph index="505" node_type="writer">    if (head)</paragraph>
+ <paragraph index="506" node_type="writer">        head-&gt;prev = nullptr;</paragraph>
+ <paragraph index="507" node_type="writer">    else</paragraph>
+ <paragraph index="508" node_type="writer">        tail = nullptr;</paragraph>
+ <paragraph index="510" node_type="writer">    delete tmp;</paragraph>
+ <paragraph index="511" node_type="writer">    --size_;</paragraph>
+ <paragraph index="512" node_type="writer">}</paragraph>
+ <paragraph index="514" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="515" node_type="writer">void DoublyLinkedList&lt;T&gt;::clear() {</paragraph>
+ <paragraph index="516" node_type="writer">    auto curr = head;</paragraph>
+ <paragraph index="517" node_type="writer">    while (curr) {</paragraph>
+ <paragraph index="518" node_type="writer">        auto tmp = curr;</paragraph>
+ <paragraph index="519" node_type="writer">        curr = curr-&gt;next;</paragraph>
+ <paragraph index="520" node_type="writer">        delete tmp;</paragraph>
+ <paragraph index="521" node_type="writer">    }</paragraph>
+ <paragraph index="522" node_type="writer">    head = tail = nullptr;</paragraph>
+ <paragraph index="523" node_type="writer">    size_ = 0;</paragraph>
+ <paragraph index="524" node_type="writer">}</paragraph>
+ <paragraph index="525" node_type="writer">	Файл input_utils.h</paragraph>
+ <paragraph index="527" node_type="writer">#pragma once</paragraph>
+ <paragraph index="528" node_type="writer">#include &lt;string&gt;</paragraph>
+ <paragraph index="530" node_type="writer">std::string readLineTrimmed(const std::string &amp;prompt);</paragraph>
+ <paragraph index="532" node_type="writer">int safeInputInt(const std::string &amp;prompt);</paragraph>
+ <paragraph index="533" node_type="writer">double safeInputDouble(const std::string &amp;prompt);</paragraph>
+ <paragraph index="534" node_type="writer">char safeInputChar(const std::string &amp;prompt);</paragraph>
+ <paragraph index="536" node_type="writer">void trimInplace(std::string &amp;s);</paragraph>
+ <paragraph index="538" node_type="writer">	Файл input_utils.cpp</paragraph>
+ <paragraph index="540" node_type="writer">#include &quot;../includes/input_utils.h&quot;</paragraph>
+ <paragraph index="541" node_type="writer">#include &lt;iostream&gt;</paragraph>
+ <paragraph index="542" node_type="writer">#include &lt;regex&gt;</paragraph>
+ <paragraph index="543" node_type="writer">#include &lt;sstream&gt;</paragraph>
+ <paragraph index="544" node_type="writer">#include &lt;string&gt;</paragraph>
+ <paragraph index="545" node_type="writer">#include &lt;algorithm&gt;</paragraph>
+ <paragraph index="547" node_type="writer">using namespace std;</paragraph>
+ <paragraph index="549" node_type="writer">inline void trimInplace(string &amp;s) {</paragraph>
+ <paragraph index="550" node_type="writer">    while (!s.empty() &amp;&amp; isspace(static_cast&lt;unsigned char&gt;(s.front())))</paragraph>
+ <paragraph index="551" node_type="writer">        s.erase(s.begin());</paragraph>
+ <paragraph index="552" node_type="writer">    while (!s.empty() &amp;&amp; isspace(static_cast&lt;unsigned char&gt;(s.back())))</paragraph>
+ <paragraph index="553" node_type="writer">        s.pop_back();</paragraph>
+ <paragraph index="554" node_type="writer">}</paragraph>
+ <paragraph index="556" node_type="writer">string readLineTrimmed(const string &amp;prompt) {</paragraph>
+ <paragraph index="557" node_type="writer">    string input;</paragraph>
+ <paragraph index="558" node_type="writer">    cout &lt;&lt; prompt;</paragraph>
+ <paragraph index="559" node_type="writer">    getline(cin, input);</paragraph>
+ <paragraph index="560" node_type="writer">    trimInplace(input);</paragraph>
+ <paragraph index="561" node_type="writer">    return input;</paragraph>
+ <paragraph index="562" node_type="writer">}</paragraph>
+ <paragraph index="564" node_type="writer">int safeInputInt(const string&amp; prompt) {</paragraph>
+ <paragraph index="565" node_type="writer">    regex pat(R&quot;(^[+-]?\d+$)&quot;);</paragraph>
+ <paragraph index="566" node_type="writer">    while (true) {</paragraph>
+ <paragraph index="567" node_type="writer">        cout &lt;&lt; prompt;</paragraph>
+ <paragraph index="568" node_type="writer">        string input;</paragraph>
+ <paragraph index="569" node_type="writer">        getline(cin, input);</paragraph>
+ <paragraph index="571" node_type="writer">        if (regex_match(input, pat)) {</paragraph>
+ <paragraph index="572" node_type="writer">            try {</paragraph>
+ <paragraph index="573" node_type="writer">                return stoi(input);</paragraph>
+ <paragraph index="574" node_type="writer">            } catch (const invalid_argument&amp;) {</paragraph>
+ <paragraph index="575" node_type="writer">                cout &lt;&lt; &quot;Invalid number.\n&quot;;</paragraph>
+ <paragraph index="576" node_type="writer">            } catch (const out_of_range&amp;) {</paragraph>
+ <paragraph index="577" node_type="writer">                cout &lt;&lt; &quot;Number out of range.\n&quot;;</paragraph>
+ <paragraph index="578" node_type="writer">            }</paragraph>
+ <paragraph index="579" node_type="writer">        } else {</paragraph>
+ <paragraph index="580" node_type="writer">            cout &lt;&lt; &quot;Please enter an integer.\n&quot;;</paragraph>
+ <paragraph index="581" node_type="writer">        }</paragraph>
+ <paragraph index="582" node_type="writer">    }</paragraph>
+ <paragraph index="583" node_type="writer">}</paragraph>
+ <paragraph index="585" node_type="writer">double safeInputDouble(const string &amp;prompt) {</paragraph>
+ <paragraph index="586" node_type="writer">    static const regex pat(R&quot;(^[+-]?\d+([.,]\d+)?$)&quot;);</paragraph>
+ <paragraph index="588" node_type="writer">    while (true) {</paragraph>
+ <paragraph index="589" node_type="writer">        string input = readLineTrimmed(prompt);</paragraph>
+ <paragraph index="591" node_type="writer">        if (!input.empty() &amp;&amp; regex_match(input, pat)) {</paragraph>
+ <paragraph index="592" node_type="writer">            ranges::replace(input, ',', '.');</paragraph>
+ <paragraph index="594" node_type="writer">            stringstream ss(input);</paragraph>
+ <paragraph index="595" node_type="writer">            ss.imbue(locale::classic());</paragraph>
+ <paragraph index="597" node_type="writer">            double value;</paragraph>
+ <paragraph index="598" node_type="writer">            ss &gt;&gt; value;</paragraph>
+ <paragraph index="600" node_type="writer">            if (ss &amp;&amp; ss.eof()) {</paragraph>
+ <paragraph index="601" node_type="writer">                return value;</paragraph>
+ <paragraph index="602" node_type="writer">            }</paragraph>
+ <paragraph index="603" node_type="writer">        }</paragraph>
+ <paragraph index="605" node_type="writer">        cout &lt;&lt; &quot;Please enter a valid number.\n&quot;;</paragraph>
+ <paragraph index="606" node_type="writer">    }</paragraph>
+ <paragraph index="607" node_type="writer">}</paragraph>
+ <paragraph index="609" node_type="writer">char safeInputChar(const string&amp; prompt) {</paragraph>
+ <paragraph index="610" node_type="writer">    while (true) {</paragraph>
+ <paragraph index="611" node_type="writer">        cout &lt;&lt; prompt;</paragraph>
+ <paragraph index="612" node_type="writer">        string input;</paragraph>
+ <paragraph index="613" node_type="writer">        getline(cin, input);</paragraph>
+ <paragraph index="614" node_type="writer">        if (input.size() == 1)</paragraph>
+ <paragraph index="615" node_type="writer">            return input[0];</paragraph>
+ <paragraph index="616" node_type="writer">        cout &lt;&lt; &quot;Enter a single character.\n&quot;;</paragraph>
+ <paragraph index="617" node_type="writer">    }</paragraph>
+ <paragraph index="618" node_type="writer">}</paragraph>
+ <paragraph index="620" node_type="writer">Файл list_algorithm.h </paragraph>
+ <paragraph index="622" node_type="writer">#pragma once</paragraph>
+ <paragraph index="623" node_type="writer">#include &quot;doubly_linked_list.h&quot;</paragraph>
+ <paragraph index="624" node_type="writer">#include &lt;algorithm&gt;</paragraph>
+ <paragraph index="625" node_type="writer">#include &lt;ranges&gt;</paragraph>
+ <paragraph index="627" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="628" node_type="writer">class ListAlgorithm {</paragraph>
+ <paragraph index="629" node_type="writer">public:</paragraph>
+ <paragraph index="630" node_type="writer">    bool find(const DoublyLinkedList&lt;T&gt;&amp; list, const T&amp; value) const;</paragraph>
+ <paragraph index="631" node_type="writer">    void sort(DoublyLinkedList&lt;T&gt;&amp; list) const;</paragraph>
+ <paragraph index="632" node_type="writer">};</paragraph>
+ <paragraph index="634" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="635" node_type="writer">bool ListAlgorithm&lt;T&gt;::find(const DoublyLinkedList&lt;T&gt;&amp; list, const T&amp; value) const {</paragraph>
+ <paragraph index="636" node_type="writer">    return std::ranges::any_of(list, [&amp;](const T&amp; elem) { return elem == value; });</paragraph>
+ <paragraph index="637" node_type="writer">}</paragraph>
+ <paragraph index="640" node_type="writer">template &lt;typename T&gt;</paragraph>
+ <paragraph index="641" node_type="writer">void ListAlgorithm&lt;T&gt;::sort(DoublyLinkedList&lt;T&gt;&amp; list) const {</paragraph>
+ <paragraph index="642" node_type="writer">    if (list.size() &lt; 2)</paragraph>
+ <paragraph index="643" node_type="writer">        return;</paragraph>
+ <paragraph index="645" node_type="writer">    bool swapped;</paragraph>
+ <paragraph index="646" node_type="writer">    do {</paragraph>
+ <paragraph index="647" node_type="writer">        swapped = false;</paragraph>
+ <paragraph index="648" node_type="writer">        for (auto it = list.begin(); it != list.end(); ++it) {</paragraph>
+ <paragraph index="649" node_type="writer">            auto next = it;</paragraph>
+ <paragraph index="650" node_type="writer">            ++next;</paragraph>
+ <paragraph index="651" node_type="writer">            if (next != list.end() &amp;&amp; *next &lt; *it) {</paragraph>
+ <paragraph index="652" node_type="writer">                std::swap(*it, *next);</paragraph>
+ <paragraph index="653" node_type="writer">                swapped = true;</paragraph>
+ <paragraph index="654" node_type="writer">            }</paragraph>
+ <paragraph index="655" node_type="writer">        }</paragraph>
+ <paragraph index="656" node_type="writer">    } while (swapped);</paragraph>
+ <paragraph index="657" node_type="writer">}</paragraph>
+ <paragraph index="659" node_type="writer">4 РЕЗУЛЬТАТ РАБОТЫ ПРОГРАММЫ</paragraph>
+ <paragraph index="663" node_type="writer">Рисунок 4.1 – Выбор типа списка и главное меню</paragraph>
+ <paragraph index="667" node_type="writer">Рисунок 4.2 – Ввод элемента списка и выбор позиции вставки</paragraph>
+ <paragraph index="671" node_type="writer">Рисунок 4.3 – Вывод списка</paragraph>
+ <paragraph index="675" node_type="writer">Рисунок 4.4 – Сортировка и вывод списка</paragraph>
+ <paragraph index="677" node_type="writer">5 ЗАКЛЮЧЕНИЕ</paragraph>
+ <paragraph index="679" node_type="writer">В ходе лабораторной работы была реализована программа, демонстрирующая работу с шаблонными структурами данных на примере двусвязного списка.</paragraph>
+ <paragraph index="680" node_type="writer">Также был создан итератор для последовательного доступа к элементам контейнера и обеспечена возможность работы со списками различных типов данных.</paragraph>
+ <paragraph index="681" node_type="writer">В результате работы были закреплены навыки использования шаблонов, итераторов и объектно-ориентированного проектирования в языке C++, а также освоены принципы построения универсальных контейнерных классов.</paragraph>
+</indexing>
